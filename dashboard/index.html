@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Skywatch Console</title>
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand">
+   <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="11" cy="11" r="5" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/><path d="M11 11 L18 5" stroke="var(--p2)" stroke-width="2" stroke-linecap="round"/></svg>
+   <b>Skywatch</b><span id="sitename">Umspannwerk Nord</span>
+  </div>
+  <div class="clock"><span class="mono" id="clock">02:07:40</span> <span class="dim">CET</span></div>
+  <button class="iconbtn" id="theme" aria-label="Switch light or dark mode" title="Light / dark">
+   <svg class="i-sun" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+   <svg class="i-moon" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  </button>
+  <nav class="roles" aria-label="View">
+   <a href="#sites" data-r="sites">All sites</a><a href="#guard" data-r="guard">Guard</a><a href="#admin" data-r="admin">Site admin</a><a href="#evidence" data-r="evidence">Evidence</a>
+  </nav>
+ </header>
+
+ <!-- GUARD -->
+ <section class="view guard nopanel" id="v-guard">
+  <div class="mapwrap">
+   <div id="map" aria-label="Live map of the site"></div>
+   <details class="ov layers" id="layersbox">
+    <summary><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 14.6 5.4 8 9 1.4 5.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M2.6 8.6 8 11.6l5.4-3M2.6 11.4 8 14.4l5.4-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Layers<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <div id="layers"></div>
+   </details>
+   <details class="ov legend" id="legendbox" open>
+    <summary><svg class="ico" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="4.5" height="3.2" rx=".8" fill="currentColor"/><rect x="1.5" y="10.3" width="4.5" height="3.2" rx=".8" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 4.1h6M8.5 11.9h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Legend<svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+    <ul id="legend"></ul>
+   </details>
+   <div class="notes" id="notes" aria-live="polite" aria-label="Threat notifications"></div>
+   <div class="ov allclear" id="allclear" role="status"><i class="dot"></i><b>All clear</b><span class="dim">4 of 4 nodes online · RF and cameras</span></div>
+   <div class="cam" id="cam" data-state="min">
+    <div class="cambar">
+     <span class="camtitle"><i class="recdot" id="recdot"></i><span id="camlabel">Cameras on standby</span></span>
+     <button class="btn camgo" id="camlook2" hidden>Turn to track</button>
+     <span class="camtabs" id="camtabs"></span>
+     <button class="iconbtn sm" id="cammin" aria-label="Minimise camera" title="Minimise">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 10h10" stroke="currentColor" stroke-width="1.8"/></svg></button>
+     <button class="iconbtn sm" id="cammax" aria-label="Maximise camera" title="Maximise">
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 5V2h3M9 2h3v3M12 9v3H9M5 12H2V9" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>
+    </div>
+    <div class="camview"><canvas id="camcanvas" width="640" height="360"></canvas>
+     <button class="btn camlook" id="camlook">Turn camera to track</button></div>
+   </div>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+  <div class="tl">
+   <button class="btn" id="play" aria-label="Play or pause">Pause</button>
+   <div class="bar"><div class="ticks" id="ticks"></div><div class="tickpop" id="tickpop" role="dialog" aria-label="What happened" hidden></div><input type="range" id="scrub" min="0" max="250" step="0.1" value="0" aria-label="Replay position"></div>
+   <span class="mono" id="tlabel">00:00</span>
+   <div class="speeds"><button class="btn" data-sp="1">1×</button><button class="btn on" data-sp="4">4×</button><button class="btn" data-sp="10">10×</button></div>
+   <button class="btn" id="reset">Restart</button>
+  </div>
+ </section>
+
+ <!-- REPORT REVIEW / DOCUMENT -->
+ <section class="view page" id="v-report" hidden>
+  <div class="sheetbar" id="sheetbar"></div>
+  <article class="sheet" id="sheet"></article>
+ </section>
+
+ <!-- ALL SITES -->
+ <section class="view page" id="v-sites" hidden>
+  <header class="pagehead"><div><h1 id="sites-h">5 sites</h1><p>Operator head office: every substation protected by Skywatch on one screen. One backend serves all sites.</p></div><span class="dim">Sample network</span></header>
+  <div class="region"><svg id="regionsvg" aria-label="Schematic map of the operator's sites"></svg></div>
+  <div class="sites" id="sitelist"></div>
+ </section>
+
+ <!-- SITE ADMIN -->
+ <section class="view page" id="v-admin" hidden>
+  <header class="pagehead"><div><h1>Site setup</h1><p>Done once by the security or IT lead. Every change is written to the evidence log.</p></div><span class="dim">Sample data</span></header>
+  <div class="grid" id="admin-grid"></div>
+ </section>
+
+ <!-- EVIDENCE -->
+ <section class="view page" id="v-evidence" hidden>
+  <header class="pagehead"><div><h1>11 drones in 12 weeks, 8 of them at night</h1><p>Drone baseline for the site's risk analysis, and the evidence record of every incident. Read only.</p></div><span class="dim">Sample data, 7 Sep to 28 Nov 2026</span></header>
+  <div class="grid" id="evidence-grid"></div>
+ </section>
+</div>
+<div id="modal"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="data/site.js"></script>
+<script src="js/core.js"></script>
+<script src="js/symbols.js"></script>
+<script src="js/map.js"></script>
+<script src="js/camera.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/views.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
