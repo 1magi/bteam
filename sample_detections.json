@@ -1,0 +1,333 @@
+{
+  "schema_version": "0.1",
+  "generated_utc": "2026-11-28T13:19:17+00:00",
+  "sensor_id": "fake-sensor",
+  "recording": {
+    "file": "fake_both.dat",
+    "start_utc": "2026-11-28T12:00:00+00:00",
+    "centre_freq_hz": 2440000000.0,
+    "sample_rate_hz": 10000000.0,
+    "gain_db": null
+  },
+  "settings": {
+    "thr_db": 9.0,
+    "min_cells": 30,
+    "min_peak_db": 12.0,
+    "nfft": 256,
+    "cell_hz": 39062.5,
+    "cell_s": 2.56e-05,
+    "narrow_mhz": 3.0,
+    "min_bursts": 5,
+    "period_ms": null
+  },
+  "drone_detected": true,
+  "detections": [
+    {
+      "id": "det-0001",
+      "sensor_id": "fake-sensor",
+      "label": "drone-like",
+      "confidence": 0.99,
+      "reasons": [
+        "narrow: about 1.17 MHz wide (Wi-Fi is 20 MHz)",
+        "steady rhythm: a burst every 9.00 ms (100% of gaps fit)",
+        "hops over 9 frequencies",
+        "burst length 1.05 ms, varies 1%; width varies 1% (consistent)"
+      ],
+      "time_start_utc": "2026-11-28T12:00:00.011+00:00",
+      "time_end_utc": "2026-11-28T12:00:01.902+00:00",
+      "freq_low_hz": 2435410156,
+      "freq_high_hz": 2444589844,
+      "freq_center_hz": 2440000000,
+      "bandwidth_hz": 1171875,
+      "burst_count": 32,
+      "burst_duration_ms": 1.05,
+      "period_ms": 9.0,
+      "hop_channels": 9,
+      "peak_snr_db": 29.9,
+      "peak_power_db": 15.1,
+      "bearing_deg": null,
+      "bearing_source": null,
+      "source_file": "fake_both.dat",
+      "bursts": [
+        {
+          "t_utc": "2026-11-28T12:00:00.011597+00:00",
+          "t_offset_s": 0.011597,
+          "f_center_hz": 2440996094,
+          "duration_ms": 1.0752,
+          "snr_db": 29.05
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.038605+00:00",
+          "t_offset_s": 0.038605,
+          "f_center_hz": 2439980469,
+          "duration_ms": 1.0496,
+          "snr_db": 28.97
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.056602+00:00",
+          "t_offset_s": 0.056602,
+          "f_center_hz": 2444003906,
+          "duration_ms": 1.0496,
+          "snr_db": 28.7
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.074598+00:00",
+          "t_offset_s": 0.074598,
+          "f_center_hz": 2437988281,
+          "duration_ms": 1.0752,
+          "snr_db": 29.5
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.155597+00:00",
+          "t_offset_s": 0.155597,
+          "f_center_hz": 2435996094,
+          "duration_ms": 1.0752,
+          "snr_db": 29.19
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.191616+00:00",
+          "t_offset_s": 0.191616,
+          "f_center_hz": 2439003906,
+          "duration_ms": 1.0496,
+          "snr_db": 29.29
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.299597+00:00",
+          "t_offset_s": 0.299597,
+          "f_center_hz": 2442988281,
+          "duration_ms": 1.0496,
+          "snr_db": 29.06
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.344602+00:00",
+          "t_offset_s": 0.344602,
+          "f_center_hz": 2442011719,
+          "duration_ms": 1.0496,
+          "snr_db": 27.74
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.380595+00:00",
+          "t_offset_s": 0.380595,
+          "f_center_hz": 2440996094,
+          "duration_ms": 1.0496,
+          "snr_db": 28.07
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.425600+00:00",
+          "t_offset_s": 0.4256,
+          "f_center_hz": 2444003906,
+          "duration_ms": 1.0752,
+          "snr_db": 28.07
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.668570+00:00",
+          "t_offset_s": 0.66857,
+          "f_center_hz": 2442988281,
+          "duration_ms": 1.0752,
+          "snr_db": 28.84
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.713600+00:00",
+          "t_offset_s": 0.7136,
+          "f_center_hz": 2441992188,
+          "duration_ms": 1.0496,
+          "snr_db": 29.41
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.749619+00:00",
+          "t_offset_s": 0.749619,
+          "f_center_hz": 2440996094,
+          "duration_ms": 1.0496,
+          "snr_db": 29.32
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.776602+00:00",
+          "t_offset_s": 0.776602,
+          "f_center_hz": 2440000000,
+          "duration_ms": 1.0496,
+          "snr_db": 28.42
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.794598+00:00",
+          "t_offset_s": 0.794598,
+          "f_center_hz": 2444003906,
+          "duration_ms": 1.0752,
+          "snr_db": 29.94
+        },
+        {
+          "t_utc": "2026-11-28T12:00:00.929587+00:00",
+          "t_offset_s": 0.929587,
+          "f_center_hz": 2439003906,
+          "duration_ms": 1.0496,
+          "snr_db": 29.64
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.010611+00:00",
+          "t_offset_s": 1.010611,
+          "f_center_hz": 2437011719,
+          "duration_ms": 1.0496,
+          "snr_db": 28.72
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.082598+00:00",
+          "t_offset_s": 1.082598,
+          "f_center_hz": 2441992188,
+          "duration_ms": 1.0752,
+          "snr_db": 29.51
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.262618+00:00",
+          "t_offset_s": 1.262618,
+          "f_center_hz": 2435996094,
+          "duration_ms": 1.0496,
+          "snr_db": 28.21
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.298611+00:00",
+          "t_offset_s": 1.298611,
+          "f_center_hz": 2439003906,
+          "duration_ms": 1.0496,
+          "snr_db": 29.09
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.379584+00:00",
+          "t_offset_s": 1.379584,
+          "f_center_hz": 2437011719,
+          "duration_ms": 1.0752,
+          "snr_db": 27.53
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.451597+00:00",
+          "t_offset_s": 1.451597,
+          "f_center_hz": 2442011719,
+          "duration_ms": 1.0496,
+          "snr_db": 28.97
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.487616+00:00",
+          "t_offset_s": 1.487616,
+          "f_center_hz": 2440996094,
+          "duration_ms": 1.0496,
+          "snr_db": 28.25
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.514598+00:00",
+          "t_offset_s": 1.514598,
+          "f_center_hz": 2440000000,
+          "duration_ms": 1.0496,
+          "snr_db": 29.14
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.532621+00:00",
+          "t_offset_s": 1.532621,
+          "f_center_hz": 2444003906,
+          "duration_ms": 1.0496,
+          "snr_db": 28.19
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.550592+00:00",
+          "t_offset_s": 1.550592,
+          "f_center_hz": 2437988281,
+          "duration_ms": 1.0496,
+          "snr_db": 28.59
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.631590+00:00",
+          "t_offset_s": 1.63159,
+          "f_center_hz": 2435996094,
+          "duration_ms": 1.0752,
+          "snr_db": 28.97
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.667610+00:00",
+          "t_offset_s": 1.66761,
+          "f_center_hz": 2439003906,
+          "duration_ms": 1.0496,
+          "snr_db": 29.46
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.775616+00:00",
+          "t_offset_s": 1.775616,
+          "f_center_hz": 2442988281,
+          "duration_ms": 1.0496,
+          "snr_db": 28.2
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.820595+00:00",
+          "t_offset_s": 1.820595,
+          "f_center_hz": 2442011719,
+          "duration_ms": 1.0752,
+          "snr_db": 28.67
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.856614+00:00",
+          "t_offset_s": 1.856614,
+          "f_center_hz": 2440996094,
+          "duration_ms": 1.0496,
+          "snr_db": 28.61
+        },
+        {
+          "t_utc": "2026-11-28T12:00:01.901619+00:00",
+          "t_offset_s": 1.901619,
+          "f_center_hz": 2444003906,
+          "duration_ms": 1.0496,
+          "snr_db": 28.95
+        }
+      ]
+    },
+    {
+      "id": "det-0002",
+      "sensor_id": "fake-sensor",
+      "label": "bluetooth-like",
+      "confidence": 0.74,
+      "reasons": [
+        "narrow: about 1.13 MHz wide (Wi-Fi is 20 MHz)",
+        "steady rhythm: a burst every 1.25 ms (70% of gaps fit)",
+        "hops over 9 frequencies",
+        "burst length 0.41 ms, varies 3%; width varies 1% (consistent)",
+        "rhythm 1.250 ms matches Bluetooth's 0.625 ms slots and packets are short"
+      ],
+      "time_start_utc": "2026-11-28T12:00:00.043+00:00",
+      "time_end_utc": "2026-11-28T12:00:01.987+00:00",
+      "freq_low_hz": 2435410156,
+      "freq_high_hz": 2444589844,
+      "freq_center_hz": 2440000000,
+      "bandwidth_hz": 1132812,
+      "burst_count": 65,
+      "burst_duration_ms": 0.41,
+      "period_ms": 1.25,
+      "hop_channels": 9,
+      "peak_snr_db": 28.0,
+      "peak_power_db": 12.7,
+      "bearing_deg": null,
+      "bearing_source": null,
+      "source_file": "fake_both.dat"
+    },
+    {
+      "id": "det-0003",
+      "sensor_id": "fake-sensor",
+      "label": "wifi-like",
+      "confidence": 0.9,
+      "reasons": [
+        "wide: about 9.1 MHz (limited by our view), like a Wi-Fi channel",
+        "irregular timing, like normal Wi-Fi traffic",
+        "240 bursts, lengths 0.15-4.51 ms"
+      ],
+      "time_start_utc": "2026-11-28T12:00:00.002+00:00",
+      "time_end_utc": "2026-11-28T12:00:01.997+00:00",
+      "freq_low_hz": 2435175781,
+      "freq_high_hz": 2444824219,
+      "freq_center_hz": 2440000000,
+      "bandwidth_hz": 9140625,
+      "burst_count": 240,
+      "burst_duration_ms": 1.306,
+      "period_ms": null,
+      "hop_channels": null,
+      "peak_snr_db": 32.7,
+      "peak_power_db": 17.9,
+      "bearing_deg": null,
+      "bearing_source": null,
+      "source_file": "fake_both.dat"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "centre_freq_hz": 2440000000.0,
+  "sample_rate_hz": 10000000.0,
+  "gain_db": null,
+  "start_utc": "2026-11-28T12:00:00+00:00",
+  "duration_s": 2.0,
+  "sensor_id": "fake-sensor",
+  "device": "make_fake.py",
+  "truth": {
+    "wifi_bursts": 314,
+    "drone_bursts_visible": 0,
+    "bluetooth_bursts_visible": 96
+  }
+}

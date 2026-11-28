@@ -1,0 +1,24 @@
+{
+  "recording": "C:\\Users\\NOEMI\\radio_edth\\live_test1.dat",
+  "meta": {
+    "centre_freq_hz": 2440000000.0,
+    "sample_rate_hz": 10000000.0,
+    "gain_db": 40,
+    "start_utc": "2026-11-28T13:12:44.629455+00:00",
+    "sensor_id": "sensor-1",
+    "start_utc_source": "laptop clock (approx., not GPS-synced)",
+    "n_samples": 20000000,
+    "duration_s": 2.0,
+    "device": "B205mini",
+    "antenna": "RX2"
+  },
+  "settings": {
+    "thr_db": 9.0,
+    "min_cells": 30,
+    "min_peak_db": 12.0,
+    "nfft": 256,
+    "cell_hz": 39062.5,
+    "cell_s": 2.56e-05
+  },
+  "n_bursts": 512
+}

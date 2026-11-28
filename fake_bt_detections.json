@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1",
+  "generated_utc": "2026-11-28T13:17:30+00:00",
+  "sensor_id": "fake-sensor",
+  "recording": {
+    "file": "fake_bt.dat",
+    "start_utc": "2026-11-28T12:00:00+00:00",
+    "centre_freq_hz": 2440000000.0,
+    "sample_rate_hz": 10000000.0,
+    "gain_db": null
+  },
+  "settings": {
+    "thr_db": 9.0,
+    "min_cells": 30,
+    "min_peak_db": 12.0,
+    "nfft": 256,
+    "cell_hz": 39062.5,
+    "cell_s": 2.56e-05,
+    "narrow_mhz": 3.0,
+    "min_bursts": 5,
+    "period_ms": null
+  },
+  "drone_detected": false,
+  "detections": [
+    {
+      "id": "det-0001",
+      "sensor_id": "fake-sensor",
+      "label": "bluetooth-like",
+      "confidence": 0.77,
+      "reasons": [
+        "narrow: about 1.13 MHz wide (Wi-Fi is 20 MHz)",
+        "steady rhythm: a burst every 1.25 ms (76% of gaps fit)",
+        "hops over 9 frequencies",
+        "burst length 0.41 ms, varies 3%; width varies 2% (consistent)",
+        "rhythm 1.250 ms matches Bluetooth's 0.625 ms slots and packets are short"
+      ],
+      "time_start_utc": "2026-11-28T12:00:00.041+00:00",
+      "time_end_utc": "2026-11-28T12:00:01.891+00:00",
+      "freq_low_hz": 2435410156,
+      "freq_high_hz": 2444589844,
+      "freq_center_hz": 2440000000,
+      "bandwidth_hz": 1132812,
+      "burst_count": 75,
+      "burst_duration_ms": 0.41,
+      "period_ms": 1.25,
+      "hop_channels": 9,
+      "peak_snr_db": 26.2,
+      "peak_power_db": 11.7,
+      "bearing_deg": null,
+      "bearing_source": null,
+      "source_file": "fake_bt.dat"
+    },
+    {
+      "id": "det-0002",
+      "sensor_id": "fake-sensor",
+      "label": "wifi-like",
+      "confidence": 0.9,
+      "reasons": [
+        "wide: about 9.1 MHz (limited by our view), like a Wi-Fi channel",
+        "irregular timing, like normal Wi-Fi traffic",
+        "260 bursts, lengths 0.15-4.38 ms"
+      ],
+      "time_start_utc": "2026-11-28T12:00:00.000+00:00",
+      "time_end_utc": "2026-11-28T12:00:01.995+00:00",
+      "freq_low_hz": 2435175781,
+      "freq_high_hz": 2444824219,
+      "freq_center_hz": 2440000000,
+      "bandwidth_hz": 9140625,
+      "burst_count": 260,
+      "burst_duration_ms": 1.421,
+      "period_ms": null,
+      "hop_channels": null,
+      "peak_snr_db": 31.3,
+      "peak_power_db": 17.2,
+      "bearing_deg": null,
+      "bearing_source": null,
+      "source_file": "fake_bt.dat"
+    }
+  ]
+}

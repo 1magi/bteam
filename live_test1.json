@@ -1,0 +1,12 @@
+{
+  "centre_freq_hz": 2440000000.0,
+  "sample_rate_hz": 10000000.0,
+  "gain_db": 40,
+  "start_utc": "2026-11-28T13:12:44.629455+00:00",
+  "start_utc_source": "laptop clock (approx., not GPS-synced)",
+  "n_samples": 20000000,
+  "duration_s": 2.0,
+  "sensor_id": "sensor-1",
+  "device": "B205mini",
+  "antenna": "RX2"
+}

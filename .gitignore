@@ -1,0 +1,3 @@
+# Raw IQ recordings: large, and must be deleted after 30 days -> never commit
+*.dat
+__pycache__/
