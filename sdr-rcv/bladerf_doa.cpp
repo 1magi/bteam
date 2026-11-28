@@ -74,6 +74,7 @@ struct Options {
     double gap_us = 10;        // signal must stay below threshold this long to end a burst
     double cal_delay_ns = 0;   // fixed instrument delay RX2-RX1 to subtract
     double cal_phase_deg = 0;  // fixed instrument phase RX2-RX1 to subtract
+    long calibrate = 0;        // >0: collect N events from a source at broadside, print --cal-phase
     bool monitor = false;      // receive-check mode: print levels/spectrum, no DOA
     double interval_ms = 250;  // monitor print interval
     long max_events = 0;       // 0 = run until Ctrl-C (events, or lines in --monitor)
@@ -116,6 +117,9 @@ static void usage(const char* prog) {
         "      (default)          one entry per burst: the first event is reported, then the\n"
         "                         rest of the burst is skipped until the signal has disappeared\n"
         "      --gap-us US        signal must stay below threshold this long to end a burst (default 10)\n"
+        "                         (the 'skip' column counts suppressed trigger candidates since\n"
+        "                         the previous printed entry; many skips = one long burst, none\n"
+        "                         but several entries = the signal dipped for longer than this gap)\n"
         "      --freq-tol HZ      also report again inside a burst when the signal frequency moves\n"
         "                         by more than HZ (e.g. 5k). Frequency resolution is about\n"
         "                         1/window, so use a --post-us long enough for your HZ.\n"
@@ -133,6 +137,8 @@ static void usage(const char* prog) {
         "      --no-phase         force envelope-correlation delay only\n"
         "      --cal-delay NS     instrument delay RX2-RX1 to subtract (ns)\n"
         "      --cal-phase DEG    instrument phase RX2-RX1 to subtract (degrees)\n"
+        "      --calibrate N      put the transmitter exactly at broadside (0 deg, far away), collect\n"
+        "                         N events and print the --cal-phase value to use\n"
         "\n"
         "Misc:\n"
         "  -n, --count N          stop after N accepted events (default: run forever)\n"
@@ -145,7 +151,7 @@ static void usage(const char* prog) {
 
 static bool parse_args(int argc, char** argv, Options& o) {
     enum { OPT_MINSAMP = 1000, OPT_PRE, OPT_POST, OPT_LAGM, OPT_MINCORR, OPT_PHASE,
-           OPT_CALD, OPT_CALP, OPT_NOPHASE, OPT_CONT, OPT_HOLD, OPT_MON, OPT_INT, OPT_FTOL, OPT_GAP };
+           OPT_CALD, OPT_CALP, OPT_NOPHASE, OPT_CONT, OPT_HOLD, OPT_MON, OPT_INT, OPT_FTOL, OPT_GAP, OPT_CALIB };
     static const option longopts[] = {
         {"freq", required_argument, nullptr, 'f'},
         {"spacing", required_argument, nullptr, 'd'},
@@ -165,6 +171,7 @@ static bool parse_args(int argc, char** argv, Options& o) {
         {"continuous", no_argument, nullptr, OPT_CONT},
         {"freq-tol", required_argument, nullptr, OPT_FTOL},
         {"gap-us", required_argument, nullptr, OPT_GAP},
+        {"calibrate", required_argument, nullptr, OPT_CALIB},
         {"monitor", no_argument, nullptr, OPT_MON},
         {"interval-ms", required_argument, nullptr, OPT_INT},
         {"holdoff-ms", required_argument, nullptr, OPT_HOLD},
@@ -196,6 +203,7 @@ static bool parse_args(int argc, char** argv, Options& o) {
             case OPT_CONT: o.continuous = true; break;
             case OPT_FTOL: o.freq_tol = parse_num(optarg); break;
             case OPT_GAP: o.gap_us = std::atof(optarg); break;
+            case OPT_CALIB: o.calibrate = std::atol(optarg); break;
             case OPT_MON: o.monitor = true; break;
             case OPT_INT: o.interval_ms = std::atof(optarg); break;
             case OPT_HOLD: o.holdoff_ms = std::atof(optarg); break;
@@ -627,6 +635,19 @@ int main(int argc, char** argv) {
             "# NOTE: no --cal-phase given: any fixed RX1/RX2 phase offset (cables, RF path) shows\n"
             "#       up as an angle error. Put the transmitter at broadside (0 deg), read the\n"
             "#       median phase[deg] column and pass it as --cal-phase.\n");
+    if (opt.calibrate > 0) {
+        if (!use_phase) {
+            std::fprintf(stderr, "Error: --calibrate needs the phase method (drop --no-phase)\n");
+            bladerf_enable_module(dev, BLADERF_CHANNEL_RX(0), false);
+            bladerf_enable_module(dev, BLADERF_CHANNEL_RX(1), false);
+            bladerf_close(dev);
+            return 2;
+        }
+        opt.max_events = opt.calibrate;
+        opt.cal_phase_deg = 0;
+        std::fprintf(stderr, "# CALIBRATION: keep the source at broadside (0 deg); collecting %ld events\n",
+                     opt.calibrate);
+    }
     if (opt.continuous)
         std::fprintf(stderr, "# reporting: every window while the signal is present\n");
     else if (opt.freq_tol > 0)
@@ -637,9 +658,9 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "# reporting: one entry per burst (first event only)\n");
     std::fprintf(stderr, "# Ctrl-C to stop.\n");
 
-    std::printf("%12s %14s %9s %9s %8s %7s %10s %10s %10s  %s\n",
+    std::printf("%12s %14s %9s %9s %8s %7s %10s %10s %10s %6s  %s\n",
                 "time[s]", "freq[MHz]", "pk1[dBFS]", "pk2[dBFS]", "lag[smp]", "corr",
-                "phase[deg]", "delay[ns]", "angle[deg]", "flags");
+                "phase[deg]", "delay[ns]", "angle[deg]", "skip", "flags");
 
     const int pre = std::max(16, (int)std::lround(opt.pre_us * 1e-6 * fs));
     const int post = std::max(16, (int)std::lround(opt.post_us * 1e-6 * fs));
@@ -669,6 +690,8 @@ int main(int argc, char** argv) {
     int run = 0;
     bool in_burst = false;   // an event was reported/rejected and the signal has not gone away yet
     int low_run = 0;         // consecutive samples below the low threshold
+    std::vector<double> cal_phases;   // raw phases collected for --calibrate
+    long skipped = 0;        // trigger candidates suppressed by in_burst since the last printed entry
     double last_f = 0;       // frequency offset of the last reported event
     const int gap = std::max(1, (int)std::lround(opt.gap_us * 1e-6 * fs));
 
@@ -723,12 +746,16 @@ int main(int argc, char** argv) {
                         if (m.out_of_range) flags += "OUT-OF-RANGE ";
                         if (m.at_edge) flags += "LAG-AT-EDGE ";
                         if (m.phase_used) flags += "phase ";
-                        std::printf("%12.6f %14.6f %9.1f %9.1f %8d %7.3f %10.1f %10.3f %10.2f  %s\n",
+                        std::printf("%12.6f %14.6f %9.1f %9.1f %8d %7.3f %10.1f %10.3f %10.2f %6ld  %s\n",
                                     (double)trig / fs, (opt.freq + f_base) / 1e6, m.peak0_db,
                                     m.peak1_db, m.lag, m.corr, m.phase_deg, m.delay_s * 1e9,
-                                    m.angle_deg, flags.c_str());
+                                    m.angle_deg, skipped, flags.c_str());
+                        skipped = 0;
+                        if (opt.calibrate > 0) cal_phases.push_back(m.phase_deg);
                         std::fflush(stdout);
                         ++events;
+                    } else if (m.valid && m.corr >= opt.min_corr) {
+                        ++skipped;   // analysed, but suppressed because in_burst is set
                     } else if (m.valid && m.corr < opt.min_corr && new_burst) {
                         std::fprintf(stderr, "# t=%.6f s: event rejected (corr %.3f < %.3f)\n",
                                      (double)trig / fs, m.corr, opt.min_corr);
@@ -748,9 +775,14 @@ int main(int argc, char** argv) {
             const bool armed = opt.continuous || opt.freq_tol > 0 || !in_burst;
             if (m2 > thr2) {
                 low_run = 0;
-                if (armed && ++run >= opt.min_samples) {
-                    trig = scan - run + 1;
-                    pending = true;
+                ++run;
+                if (armed) {
+                    if (run >= opt.min_samples) {
+                        trig = scan - run + 1;
+                        pending = true;
+                    }
+                } else if (run == opt.min_samples) {
+                    ++skipped;   // would have triggered, but in_burst is set
                 }
             } else {
                 run = 0;
@@ -774,6 +806,19 @@ int main(int argc, char** argv) {
         }
     }
 
+    if (opt.calibrate > 0 && !cal_phases.empty()) {
+        double sx = 0, sy = 0;
+        for (double ph : cal_phases) { sx += std::cos(ph * PI / 180); sy += std::sin(ph * PI / 180); }
+        const double N = (double)cal_phases.size();
+        const double mean = std::atan2(sy, sx) * 180.0 / PI;
+        const double Rbar = std::min(1.0, std::sqrt(sx * sx + sy * sy) / N);
+        const double sd = std::sqrt(-2.0 * std::log(std::max(Rbar, 1e-12))) * 180.0 / PI;
+        std::printf("\n# calibration over %zu events: --cal-phase %.1f   (circular std %.1f deg)\n",
+                    cal_phases.size(), mean, sd);
+        if (sd > 10)
+            std::printf("# WARNING: phase scatter is large; the source is weak, moving, or multipath "
+                        "is strong. Improve SNR before trusting this value.\n");
+    }
     bladerf_enable_module(dev, BLADERF_CHANNEL_RX(0), false);
     bladerf_enable_module(dev, BLADERF_CHANNEL_RX(1), false);
     bladerf_close(dev);
